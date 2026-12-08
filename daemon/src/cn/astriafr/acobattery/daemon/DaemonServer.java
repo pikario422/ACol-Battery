@@ -565,7 +565,7 @@ final class DaemonServer {
     }
 
     private JSONObject status(boolean includeReading) throws Exception {
-        JSONObject o = new JSONObject().put("ok", true).put("recorderReady", host.recorderReady && !host.stopping).put("version", "3.0-beta3").put("resumeProtocol", 1).put("fastEnabled", host.fastEnabled)
+        JSONObject o = new JSONObject().put("ok", true).put("recorderReady", host.recorderReady && !host.stopping).put("version", Owner.versionName(host.ctx)).put("resumeProtocol", 1).put("fastEnabled", host.fastEnabled)
             .put("androidSdk", Build.VERSION.SDK_INT).put("androidVersion", Build.VERSION.RELEASE).put("screenEventApi", host.screenEventApi)
             .put("highDesignCapacity", host.battery.usesLowVoltageProfile());
         o.put("powerDisplayEnabled", host.powerIndicator.state.enabled).put("powerDisplayError", host.powerIndicator.error());
@@ -581,7 +581,7 @@ final class DaemonServer {
         o.put("usageCheckedAt", host.usageCheckedAt).put("usageErrorAt", host.usageErrorAt).put("usageActive", (host.recordingEnabled || host.fastEnabled) && host.normalTrack.state == 0);
         o.put("powerInputDiagnostics", powerInputDiagnostics);
         o.put("usageError", host.usageError).put("error", host.powerError.isEmpty() ? host.runtimeError : host.powerError).put("readingRecoveryProblem", host.readingRecoveryProblem)
-            .put("powerStateAvailable", host.powerError.isEmpty() && (host.powerReady || !host.readingRecoveryProblem.isEmpty())).put("profile", "OPLUS BCC19 / " + (host.cellProfile.count > 0 ? host.cellProfile.count + "S" : "detecting"));
+            .put("powerStateAvailable", host.powerError.isEmpty() && (host.powerReady || !host.readingRecoveryProblem.isEmpty())).put("profile", (k80Pro()?"REDMI K80 Pro / ":"OPLUS BCC19 / ") + (host.cellProfile.count > 0 ? host.cellProfile.count + "S" : "detecting"));
         if (!includeReading) return o;
         Core.Reading shown = host.latest;
         if (host.normalTrack.sampling.interactive) {

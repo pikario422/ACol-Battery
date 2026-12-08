@@ -16,6 +16,15 @@ final class Owner {
     static final File RUNTIME=new File(BASE,"runtime");
     static final File BOOT=new File("/data/adb/service.d/acol_battery_k80.sh");
     static final String PACKAGE="cn.pikario422.acobattery";
+    private static volatile String installedVersion;
+    static String versionName(Context context){
+        if(installedVersion!=null)return installedVersion;
+        try{
+            String version=context.getPackageManager().getPackageInfo(PACKAGE,0).versionName;
+            if(version!=null&&!version.isEmpty())return installedVersion=version;
+        }catch(Exception ignored){}
+        return "";
+    }
     static void installBootEntry()throws IOException{
         java.nio.file.Path entry=BOOT.toPath(),directory=entry.getParent();
         Files.createDirectories(directory);

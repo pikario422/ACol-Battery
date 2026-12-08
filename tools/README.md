@@ -36,11 +36,19 @@ APK 与 SHA-256 校验文件输出到 `dist/`，不自动安装或上传。
 
 ### K80 分支标识
 
-后续构建使用包名 `cn.pikario422.acobattery`，当前版本 `3.0-beta3-k80.2` / `28043`。发布新版本时同时更新清单中的 `versionName`、递增 `versionCode`，并继续使用同一本地签名密钥。
+后续构建使用包名 `cn.pikario422.acobattery`，当前版本 `3.0-beta3-k80.3` / `28044`。发布新版本时同时更新清单中的 `versionName`、递增 `versionCode`，并继续使用同一本地签名密钥。
 
 Java 类仍使用原来的 `cn.astriafr.acobattery` 命名空间，因此清单组件采用完整类名，aapt2 使用 `--custom-package` 将 R 类生成到原命名空间。不要仅把清单中的完整组件名改成点号简写。
 
 独立后台目录为 `/data/adb/acol_battery_k80`，开机入口为 `/data/adb/service.d/acol_battery_k80.sh`。此次还修改了原生启动器的目录常量，下一次打包必须重新编译应用和原生库，不能继续沿用上一版 APK 的启动器或应用 dex。数据备份格式标识保持原有值，以保留导出文件兼容性。
+
+本机已用以下工具链完整构建并安装 K80 分支：JDK 17、SDK Platform 36、Build Tools 37、NDK r27c。工具与密钥保存在 Git 忽略目录中，复用命令如下（不会重新生成密钥）：
+
+```sh
+python tools/build.py --java-home build/k80-tools/jdk-17.0.17+10 --sdk build/k80-tools/sdk --ndk build/k80-tools/android-ndk-r27c --platform android-36 --build-tools android-37.0 --keystore signing/acol-local.p12 --password-file signing/password-local.txt
+```
+
+安装后使用 `adb shell am start -n cn.pikario422.acobattery/cn.astriafr.acobattery.MainActivity` 启动。后续更新和调试固定使用此包名；上游更新另行按需合并。
 
 ## 可选字体处理
 
