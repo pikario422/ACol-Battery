@@ -369,6 +369,7 @@ final class BatteryService {
         Integer rawFcc=BatteryDetails.rawFcc(fcc,rawSoh,calculationCutoff,table,design);
         Integer rawFccAbove=BatteryDetails.rawFccAbove(fcc,soh,calculationCutoff,table,design);
         Integer qmax=integer(batteryLog.get("batt_qmax"));
+        if(qmax==null&&k80Pro())qmax=integer(read("/sys/class/xm_power/fg_master/qmax"));
         Integer cycles=readCycleCount();
         return new JSONObject().put("cycles",jsonValue(cycles)).put("fcc",jsonValue(fcc)).put("rawFcc",jsonValue(rawFcc)).put("rawFccAbove",jsonValue(rawFccAbove))
             .put("soh",jsonValue(soh)).put("rawSoh",jsonValue(rawSoh)).put("qmax",jsonValue(BatteryDetails.normalizeQmax(qmax,fcc,design)))
@@ -376,7 +377,7 @@ final class BatteryService {
             .put("compensationCutoffMv",jsonValue(calculationCutoff))
             .put("compensationFloorConfirmed",confirmed).put("designCapacity",jsonValue(design)).put("noCompensation",noCompensation)
             .put("serial",jsonValue(optionalText(read(BAT+"battery_sn"))))
-            .put("manufactureDate",jsonValue(optionalText(read(BAT+"battery_manu_date"))))
+            .put("manufactureDate",jsonValue(optionalText(read(k80Pro()?"/sys/class/xm_power/fg_master/manufacturing_date":BAT+"battery_manu_date"))))
             .put("batteryType",jsonValue(optionalText(type))).put("coefficients",relationships);
     }
     static JSONObject readingJson(Core.Reading r,boolean doubleCellCurrent)throws JSONException {

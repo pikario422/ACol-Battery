@@ -1027,3 +1027,9 @@ body:has(#detail.record-detail:not([hidden])){background:var(--plot-bg)}
   #detail .drain-layout{grid-template-columns:minmax(0,1fr) 104px;gap:14px}
   #detail .drain-chart{width:104px}
 }
+
+.xiaomi-current-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+.xiaomi-current-row>span{grid-column:1/-1;font-size:14px}
+.xiaomi-current-row>button{min-width:0;min-height:36px;padding:4px;color:var(--accent);font-size:12px}
+.xiaomi-card>p{font-size:12px;line-height:1.65;color:var(--muted)}
+.xiaomi-card [role=status]{color:var(--accent)}

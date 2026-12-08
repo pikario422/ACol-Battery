@@ -292,8 +292,13 @@ final class DaemonServer {
             }finally{host.wakeCollector();}
             return o;
         }
+        if (action.equals(McaCharging.ACTION)) {
+            if(host.stopping||p.length()!=2)throw new IOException("暂时无法设置充电参数。");
+            return o.put("xiaomi",McaCharging.apply(p.optString(0),p.optString(1)));
+        }
         if (action.equals("oplus_votes")) {
             if (p.length() != 0) throw new IOException("参数无效。");
+            if(McaCharging.available())return o.put("xiaomi",McaCharging.snapshot());
             o.put("nodes", OplusVotes.snapshot()).put("highDesignCapacity", host.battery.usesLowVoltageProfile())
                 .put("batteryType", optionalText(readBatteryType()))
                 .put("advancedAutoRestore", host.advancedRestore.enabled()).put("hasAdvancedTargets", host.advancedRestore.hasTargets())

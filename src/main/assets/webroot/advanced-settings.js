@@ -1,3 +1,4 @@
+import {createXiaomiCard} from './xiaomi-charging.js';
 import {createChargingCard} from './charging-acceleration.js';
 
 const LOW_VOLTAGE_CONFIRM_MV=2700;
@@ -130,7 +131,23 @@ export function createAdvancedPage(api,keypad){
     const {min,max}=inputRange(field);
     return Number.isFinite(max)?`${min}–${max}${field.unit?' '+field.unit:''}\n${field.scale?'步进 0.1 s':'整数'}`:'';
   }
+  let xiaomiCard,xiaomiState;
+  async function writeXiaomi(key,value){
+    if(applying)return;
+    applying=true;revision++;resetError='';render(state);
+    try{await api('set_xiaomi_charge',key,value);}
+    catch(error){resetError=error.message;}
+    finally{applying=false;refresh();}
+  }
   function render(data,error=''){
+    if(data?.xiaomi)xiaomiState=data.xiaomi;
+    if(xiaomiState){
+      state=data??state;
+      xiaomiCard??=createXiaomiCard(root,writeXiaomi);
+      xiaomiCard.render(xiaomiState,applying,error||resetError);
+      reset.disabled=applying;
+      return;
+    }
     state=data;
     voltageAdvice.hidden=typeof data?.highDesignCapacity!=='boolean';
     if(!voltageAdvice.hidden){
@@ -308,6 +325,7 @@ export function createAdvancedPage(api,keypad){
   }
   async function applyChargingChange(action,...args){
     if(applying||!state)return;
+    if(xiaomiState){await writeXiaomi('reset',0);return;}
     resetError='';
     applying=true;
     revision++;
@@ -371,6 +389,7 @@ export function createAdvancedPage(api,keypad){
   }
   reset.onclick=async()=>{
     if(applying||!state)return;
+    if(xiaomiState){await writeXiaomi('reset',0);return;}
     resetError='';
     chargingCard.clearError();
     applying=true;

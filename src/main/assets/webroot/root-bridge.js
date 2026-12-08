@@ -67,6 +67,12 @@ export function validateApiArgs(action,args){
     if(args.length!==1||!/^[0-3]$/.test(String(args[0])))throw Error('参数无效');
     return;
   }
+  if(action==='set_xiaomi_charge'){
+    const [key,value]=args,v=Number(value);
+    const valid=(key==='reset'&&v===0)||(key==='pause'&&v<=1)||(['battery','input'].includes(key)&&(v===0||v>=300&&v<=(key==='battery'?5000:3000)));
+    if(args.length!==2||!/^\d{1,4}$/.test(String(value))||!valid)throw Error('充电参数无效');
+    return;
+  }
   if(action==='set_oplus_vote'){
     if(args.length!==2||!/^[A-Z_]+$/.test(String(args[0]))||!/^(?:-?\d{1,5}|stock)$/.test(String(args[1])))throw Error('参数无效');
     return;
