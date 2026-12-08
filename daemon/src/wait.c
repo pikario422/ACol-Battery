@@ -41,7 +41,7 @@ static int write_node(const char *path,const char *value) {
     close(fd);if(!ok)errno=saved;return ok;
 }
 static void hold(void) {
-    wake_hold=write_node("/sys/power/wake_lock","aco_battery_app 10000000000");
+    wake_hold=write_node("/sys/power/wake_lock","acol_battery_k80 10000000000");
 }
 JNIEXPORT jint JNICALL Java_cn_astriafr_acobattery_daemon_Main_waitCapabilities(JNIEnv *env,jclass cls) {
     (void)env;(void)cls;
@@ -119,7 +119,7 @@ JNIEXPORT jboolean JNICALL Java_cn_astriafr_acobattery_daemon_Main_watchModule(J
     return module_events>=0?JNI_TRUE:JNI_FALSE;
 }
 JNIEXPORT void JNICALL Java_cn_astriafr_acobattery_daemon_Main_releaseWait(JNIEnv *env,jclass cls) {
-    (void)env;(void)cls;write_node("/sys/power/wake_unlock","aco_battery_app");
+    (void)env;(void)cls;write_node("/sys/power/wake_unlock","acol_battery_k80");
 }
 static void disable_fd(int *fd) {
     close(*fd);

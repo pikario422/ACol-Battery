@@ -74,7 +74,7 @@ final class RootSession implements Closeable {
         throw new IOException("root 连接已关闭。");
     }
     void broker(Consumer<JSONObject> callback,long until)throws Exception{
-        write("exec env CLASSPATH=/data/adb/aco_battery_app/runtime/bin/daemon.dex.jar /system/bin/app_process /system/bin cn.astriafr.acobattery.daemon.AppBridge\n");
+        write("exec env CLASSPATH=/data/adb/acol_battery_k80/runtime/bin/daemon.dex.jar /system/bin/app_process /system/bin cn.astriafr.acobattery.daemon.AppBridge\n");
         for(;;){
             long left=until-System.nanoTime();if(left<=0)throw new IOException("前台连接未能就绪。");String line=output.poll(left,TimeUnit.NANOSECONDS);
             if(line==null)throw new IOException("前台连接未能就绪。");
@@ -96,7 +96,7 @@ final class RootSession implements Closeable {
     }
     void request(JSONObject request)throws IOException{write(request.toString()+"\n");}
     JSONObject api(String arguments)throws Exception{
-        return call(new JSONObject().put("command","/data/adb/aco_battery_app/runtime/bin/curve-client "+arguments));
+        return call(new JSONObject().put("command","/data/adb/acol_battery_k80/runtime/bin/curve-client "+arguments));
     }
     void restoreUpgradeDefaults(long versionCode,boolean updatedInstall)throws Exception{
         call(new JSONObject().put("action","restore_upgrade_defaults").put("versionCode",versionCode).put("updatedInstall",updatedInstall));

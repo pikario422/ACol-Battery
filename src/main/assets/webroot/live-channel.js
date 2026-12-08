@@ -1,5 +1,5 @@
 import{spawn,exec}from'./root-bridge.js';
-const client='/data/adb/aco_battery_app/runtime/bin/curve-client';
+const client='/data/adb/acol_battery_k80/runtime/bin/curve-client';
 export const DETAIL_WATCH_MODE=0, BATTERY_INFO_WATCH_MODE=1, SETTINGS_WATCH_MODE=4, HOME_WATCH_MODE=5, SUMMARY_WATCH_MODE=6;
 export const LIVE_READING_REFRESH_MS=1500;
 

@@ -471,7 +471,7 @@ final class OplusVotes {
     private static boolean plcActive(int status){return status==PLC_ENABLED||status==PLC_WAIT;}
 
     private static void writePlc(boolean enable)throws IOException {
-        String caller="|callname=cn.astriafr.acobattery";
+        String caller="|callname=cn.pikario422.acobattery";
         if(enable&&plcStatus()==PLC_NOT_ALLOWED)throw new IOException("当前不允许开启旁路充电。");
         try{
             write(PLC_CONTROL,(enable?"switch=1":"switch=0")+caller);

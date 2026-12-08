@@ -143,7 +143,7 @@ final class PowerIndicator implements AutoCloseable {
             Object service=Class.forName("android.app.INotificationManager$Stub").getMethod("asInterface",IBinder.class).invoke(null,binder);
             int user=0;try{user=Integer.parseInt(Owner.read(new java.io.File(Owner.BASE,"owner.user")));}catch(Exception ignored){}
             Class.forName("android.app.INotificationManager").getMethod("cancelNotificationWithTag",String.class,String.class,String.class,int.class,int.class)
-                .invoke(service,"android","android","cn.astriafr.acobattery.power",0x41434f50,user);
+                .invoke(service,"android","android","cn.pikario422.acobattery.power",0x41434f50,user);
             legacyCleared=true;
         }catch(Exception e){FallbackDiagnostics.record("清理旧功耗通知",FrameworkWatch.cause(e));}
     }

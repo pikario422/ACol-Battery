@@ -12,15 +12,15 @@ import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 
 final class Owner {
-    static final File BASE=new File("/data/adb/aco_battery_app");
+    static final File BASE=new File("/data/adb/acol_battery_k80");
     static final File RUNTIME=new File(BASE,"runtime");
-    static final File BOOT=new File("/data/adb/service.d/aco_battery_app.sh");
-    static final String PACKAGE="cn.astriafr.acobattery";
+    static final File BOOT=new File("/data/adb/service.d/acol_battery_k80.sh");
+    static final String PACKAGE="cn.pikario422.acobattery";
     static void installBootEntry()throws IOException{
         java.nio.file.Path entry=BOOT.toPath(),directory=entry.getParent();
         Files.createDirectories(directory);
         // A temporary file in the same directory permits atomic replacement.
-        java.nio.file.Path pending=Files.createTempFile(directory,".aco_battery_app-",".next");
+        java.nio.file.Path pending=Files.createTempFile(directory,".acol_battery_k80-",".next");
         try{
             Files.write(pending,Files.readAllBytes(new File(RUNTIME,"boot.sh").toPath()));
             Files.setPosixFilePermissions(pending,java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"));

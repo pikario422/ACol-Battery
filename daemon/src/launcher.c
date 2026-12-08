@@ -10,7 +10,7 @@
 #include <sys/file.h>
 #include <errno.h>
 
-#define DATA "/data/adb/aco_battery_app"
+#define DATA "/data/adb/acol_battery_k80"
 #define RUNTIME DATA "/runtime"
 #define WATCHDOG_LOCK DATA "/charging-force.lock"
 #include "charging_watchdog.h"
@@ -39,7 +39,7 @@ int main(int argc,char **argv) {
     if(setsid()<0)_exit(1);
     pid=fork();if(pid<0)_exit(1);if(pid>0)_exit(0);
     chdir("/");umask(077);
-    int input=open("/dev/null",O_RDONLY),output=open("/data/adb/aco_battery_app/supervisor.log",O_WRONLY|O_CREAT|O_APPEND,0600);
+    int input=open("/dev/null",O_RDONLY),output=open("/data/adb/acol_battery_k80/supervisor.log",O_WRONLY|O_CREAT|O_APPEND,0600);
     if(input<0||output<0)_exit(1);
     struct stat log_stat;
     if(fstat(output,&log_stat)==0&&log_stat.st_size>262144){if(ftruncate(output,0)<0){}}

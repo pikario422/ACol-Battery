@@ -14,7 +14,7 @@ import{ThemeController}from'./theme.js';
 import{EdgeScrollbar}from'./edge-scrollbar.js';
 import{HomeUsagePanel}from'./home-usage.js';
 import{readUsagePage,usagePages,usageRoots,usageState}from'./usage-navigation.js';
-const $=id=>document.getElementById(id),command='/data/adb/aco_battery_app/runtime/bin/curve-client';
+const $=id=>document.getElementById(id),command='/data/adb/acol_battery_k80/runtime/bin/curve-client';
 function updateText(id,value){const node=$(id);if(node.textContent!==value)node.textContent=value;}
 const edgeScrollbar=new EdgeScrollbar();
 const baseUrl=()=>`${location.pathname}${location.search}`;

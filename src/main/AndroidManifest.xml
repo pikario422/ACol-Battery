@@ -1,32 +1,32 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.astriafr.acobattery" android:versionCode="28042" android:versionName="3.0-beta3">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.pikario422.acobattery" android:versionCode="28043" android:versionName="3.0-beta3-k80.2">
   <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="37"/>
   <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-  <application android:name=".BatteryApplication" android:label="ACol电池" android:icon="@drawable/acol_icon" android:roundIcon="@drawable/acol_icon" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:enableOnBackInvokedCallback="true">
+  <application android:name="cn.astriafr.acobattery.BatteryApplication" android:label="ACol电池 K80" android:icon="@drawable/acol_icon" android:roundIcon="@drawable/acol_icon" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:enableOnBackInvokedCallback="true">
     <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true"/>
-    <activity android:name=".MainActivity" android:theme="@style/AcolLaunch" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|fontScale|uiMode" android:windowSoftInputMode="adjustResize">
+    <activity android:name="cn.astriafr.acobattery.MainActivity" android:theme="@style/AcolLaunch" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|fontScale|uiMode" android:windowSoftInputMode="adjustResize">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
       <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
     </activity>
-    <receiver android:name=".DischargeNotificationReceiver" android:exported="false"/>
-    <provider android:name=".DischargeNoticeProvider" android:authorities="cn.astriafr.acobattery.discharge-notice" android:exported="false"/>
-    <service android:name=".GameModeTileService" android:exported="true" android:label="游戏性能统计" android:icon="@drawable/tile_game" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+    <receiver android:name="cn.astriafr.acobattery.DischargeNotificationReceiver" android:exported="false"/>
+    <provider android:name="cn.astriafr.acobattery.DischargeNoticeProvider" android:authorities="cn.pikario422.acobattery.discharge-notice" android:exported="false"/>
+    <service android:name="cn.astriafr.acobattery.GameModeTileService" android:exported="true" android:label="游戏性能统计" android:icon="@drawable/tile_game" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
       <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
       <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
     </service>
-    <service android:name=".PowerDisplayTileService" android:exported="true" android:label="性能监视器" android:icon="@drawable/tile_power" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+    <service android:name="cn.astriafr.acobattery.PowerDisplayTileService" android:exported="true" android:label="性能监视器" android:icon="@drawable/tile_power" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
       <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
       <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
     </service>
-    <service android:name=".FastChargeTileService" android:exported="true" android:label="充电加速" android:icon="@drawable/tile_fast_charge" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+    <service android:name="cn.astriafr.acobattery.FastChargeTileService" android:exported="true" android:label="充电加速" android:icon="@drawable/tile_fast_charge" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
       <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
       <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
     </service>
-    <service android:name=".UfcsDisableTileService" android:exported="true" android:label="禁用UFCS" android:icon="@drawable/tile_ufcs_disable" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+    <service android:name="cn.astriafr.acobattery.UfcsDisableTileService" android:exported="true" android:label="禁用UFCS" android:icon="@drawable/tile_ufcs_disable" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
       <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
       <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
     </service>
-    <service android:name=".Pd20WTileService" android:exported="true" android:label="PD20W" android:icon="@drawable/tile_pd_20w" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+    <service android:name="cn.astriafr.acobattery.Pd20WTileService" android:exported="true" android:label="PD20W" android:icon="@drawable/tile_pd_20w" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
       <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
       <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
     </service>

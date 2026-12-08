@@ -62,7 +62,7 @@ public abstract class BatteryTileService extends TileService {
         synchronized(connectionLock){if(destroyed){session.close();throw new IOException("控制中心开关已关闭");}connection=session;}
         Runnable timeout=session::close;ui.postDelayed(timeout,OperationTimeout.remaining(until));
         try{
-            String check=RuntimeSetup.ownerCheck(this,false)+"; if "+RuntimeSetup.hasOwner()+" && [ -f /data/adb/aco_battery_app/initialized ] && [ ! -e /data/adb/aco_battery_app/update.pending ] && [ ! -e /data/adb/aco_battery_app/cleanup.request ] && [ \"$(cat /data/adb/aco_battery_app/runtime.version 2>/dev/null)\" = "+RootSession.quote(version)+" ]; then id -u; else echo SETUP; fi";
+            String check=RuntimeSetup.ownerCheck(this,false)+"; if "+RuntimeSetup.hasOwner()+" && [ -f /data/adb/acol_battery_k80/initialized ] && [ ! -e /data/adb/acol_battery_k80/update.pending ] && [ ! -e /data/adb/acol_battery_k80/cleanup.request ] && [ \"$(cat /data/adb/acol_battery_k80/runtime.version 2>/dev/null)\" = "+RootSession.quote(version)+" ]; then id -u; else echo SETUP; fi";
             String uid=session.command(check,Math.max(1,(OperationTimeout.remaining(until)+999)/1000));
             if(!uid.equals("0"))throw new IOException("请先打开应用完成初始化或更新");
             session.broker(message->{},until);return session;

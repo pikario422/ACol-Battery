@@ -1,5 +1,9 @@
 # REDMI K80 Pro 适配
 
+当前源码的后续构建标识：`cn.pikario422.acobattery`，`3.0-beta3-k80.2`（`28043`），显示名 `ACol电池 K80`。后台目录、开机入口、IPC 地址、通知 authority 和前端命令路径已同步隔离。下文自签名补丁包为此前已生成的旧包名版本。
+
+2026-12-08 已将设备上旧签名的数据目录归档为 `/data/adb/aco_battery_app.backup-20261208-signature`，并保存本地备份 `build/acol-signature-backup-20261208.tar.gz`。当前已安装的自签名应用重新初始化成功，后台返回 `recorderReady=true`，签名冲突已消除。备份保留原记录及 WAL；当前运行目录为新建的空记录库。
+
 验证设备：REDMI K80 Pro，型号 `24122RKC7C`，设备代号 `miro`，厂商 `Xiaomi`。本次连接设备运行 Android 17 / API 37。
 
 ## 数据来源

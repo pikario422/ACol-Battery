@@ -1,5 +1,5 @@
 #!/system/bin/sh
-BASE=/data/adb/aco_battery_app
+BASE=/data/adb/acol_battery_k80
 RUNTIME=$BASE/runtime
 if [ -f "$BASE/boot.log" ] && [ "$(wc -c < "$BASE/boot.log" 2>/dev/null || echo 0)" -gt 262144 ]; then : > "$BASE/boot.log"; fi
 while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 5; done

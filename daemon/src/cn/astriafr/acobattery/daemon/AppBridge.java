@@ -24,7 +24,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /** One su session multiplexes commands and visible-page streams. */
 public final class AppBridge {
-    static final String ROOT="/data/adb/aco_battery_app/runtime/";
+    static final String ROOT="/data/adb/acol_battery_k80/runtime/";
     static final ConcurrentHashMap<Integer,LocalSocket> streams=new ConcurrentHashMap<>();
     static final AtomicInteger tokens=new AtomicInteger(1000000000);
     private static final Semaphore streamSlots=new Semaphore(8);

@@ -1,6 +1,6 @@
 #!/system/bin/sh
 set -eu
-BASE=/data/adb/aco_battery_app
+BASE=/data/adb/acol_battery_k80
 RUNTIME=$BASE/runtime
 export CLASSPATH=$RUNTIME/bin/daemon.dex.jar
 umask 077

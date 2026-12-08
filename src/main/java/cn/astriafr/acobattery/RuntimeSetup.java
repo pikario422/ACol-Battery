@@ -7,7 +7,7 @@ import java.io.File;
 
 /** Commands use Android's tools, not a particular root manager's utilities. */
 final class RuntimeSetup {
-    static final String BASE="/data/adb/aco_battery_app",RUNTIME=BASE+"/runtime",STAGE=RUNTIME+"/update-stage";
+    static final String BASE="/data/adb/acol_battery_k80",RUNTIME=BASE+"/runtime",STAGE=RUNTIME+"/update-stage";
     private RuntimeSetup(){}
     static String quote(String value){return "'"+value.replace("'","'\"'\"'")+"'";}
     static String ownerCheck(Context context,boolean claim)throws Exception{

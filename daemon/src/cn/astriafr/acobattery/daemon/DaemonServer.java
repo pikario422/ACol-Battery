@@ -19,7 +19,7 @@ import static cn.astriafr.acobattery.daemon.MonitorAppearance.*;
 
 /** LocalSocket IPC server, request dispatcher and live frontend watch streams. */
 final class DaemonServer {
-    static final String SOCKET = "cn.astriafr.aco_battery_app.v1";
+    static final String SOCKET = "cn.pikario422.acobattery.v1";
     private static final int DETAIL_WATCH_MODE = 0, SETTINGS_WATCH_MODE = 4, HOME_WATCH_MODE = 5, SUMMARY_WATCH_MODE = 6;
     static final int BATTERY_INFO_WATCH_MODE = 1, BATTERY_INFO_STREAM_TIMEOUT_MS = 30_000;
     private static final long LIVE_READING_REFRESH_MS = 1500;

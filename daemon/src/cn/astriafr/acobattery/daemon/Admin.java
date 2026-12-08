@@ -184,7 +184,7 @@ public final class Admin {
         clearAllData(deadline,"");
     }
     private static JSONObject clearAllData(long deadline,String token)throws Exception{
-        if(!Owner.BASE.getCanonicalPath().equals("/data/adb/aco_battery_app")||Files.isSymbolicLink(Owner.BASE.toPath()))throw new IOException("数据目录异常，已取消清除。");
+        if(!Owner.BASE.getCanonicalPath().equals("/data/adb/acol_battery_k80")||Files.isSymbolicLink(Owner.BASE.toPath()))throw new IOException("数据目录异常，已取消清除。");
         File clearLock=new File(Owner.BASE,AllDataReset.LOCK);
         try(FileChannel channel=FileChannel.open(clearLock.toPath(),StandardOpenOption.CREATE,StandardOpenOption.WRITE,LinkOption.NOFOLLOW_LINKS);FileLock clear=channel.tryLock()){
             if(clear==null)throw new IOException("数据清除正在进行，请稍后重试。");
