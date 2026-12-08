@@ -21,6 +21,7 @@ final class BatteryService {
 
     static final String BAT="/sys/class/oplus_chg/battery/";
     static final String PS="/sys/class/power_supply/";
+    static boolean k80Pro(){return DeviceBatteryProfile.isK80Pro(Build.MANUFACTURER,Build.DEVICE,Build.MODEL);}
     static final PowerInputs POWER_INPUTS=new PowerInputs(new File(PS),path->new String(Files.readAllBytes(Paths.get(path)),StandardCharsets.UTF_8));
     static final SystemPower SYSTEM_POWER=new SystemPower();
     static volatile String powerInputDiagnostics="";
@@ -69,7 +70,9 @@ final class BatteryService {
         return ambiguous?null:found;
     }
     static int detectCellCount(){
-        return detectCellCount(read(BAT+"aging_ffc_data"),new File(PS),new File(BAT).isDirectory());
+        int detected=detectCellCount(read(BAT+"aging_ffc_data"),new File(PS),new File(BAT).isDirectory());
+        // miro omits both serial-cell count and design voltage bounds.
+        return detected==0&&k80Pro()?1:detected;
     }
     static int detectCellCount(String vendor,File root,boolean vendorGauge){
         int count=Core.detectCellCount(vendor);
@@ -195,11 +198,13 @@ final class BatteryService {
                 }catch(Exception ignored){}
                 if(withCurrent&&!Core.finite(r.current)){
                     long raw=batteryProperty(ctx,BatteryManager.BATTERY_PROPERTY_CURRENT_NOW);
-                    if(raw!=Long.MIN_VALUE)current=raw;
+                    if(raw!=Long.MIN_VALUE)current=DeviceBatteryProfile.androidCurrent(raw,k80Pro());
                 }
             }
             applyGaugeFallback(r,voltage,current,temp,withVoltage,withCurrent,withTemperature,
-                node->read(PS+"battery/"+node),BatteryService::alternateReading);
+                node->{String value=read(PS+"battery/"+node);
+                    return k80Pro()&&node.equals("current_now")?String.valueOf(DeviceBatteryProfile.androidCurrent(num(value),true)):value;
+                },BatteryService::alternateReading);
             List<String> missing=new ArrayList<>(3);
             if(withVoltage&&!Core.finite(r.displayVoltage()))missing.add("电压");
             if(withCurrent&&!Core.finite(r.current))missing.add("电流");
@@ -255,11 +260,16 @@ final class BatteryService {
         long counter=batteryProperty(ctx,BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER);
         r.rm=Core.remainingMah(counter);
         if(Core.finite(r.rm)){r.rmSource="android";return;}
+        Integer standardCounter=integer(read(PS+"battery/charge_counter"));
+        if(standardCounter!=null&&standardCounter>=0){
+            r.rm=Core.remainingMah(standardCounter);
+            if(Core.finite(r.rm)){r.rmSource="charge_counter";return;}
+        }
         Integer charge=integer(read(PS+"battery/charge_now"));
         if(charge==null||charge<0)charge=integer(alternateReading("charge_now"));
         if(charge!=null)r.rm=Core.remainingMah(charge);
         if(Core.finite(r.rm))r.rmSource="charge_now";
-        else FallbackDiagnostics.record("剩余容量缺失","battery_rm、CHARGE_COUNTER 和 charge_now 均未提供有效读数。");
+        else FallbackDiagnostics.record("剩余容量缺失","battery_rm、CHARGE_COUNTER、charge_counter 和 charge_now 均未提供有效读数。");
     }
     static void readPercentage(Context ctx,Core.Reading r){
         r.pct=num(read(PS+"battery/capacity"));
@@ -311,7 +321,10 @@ final class BatteryService {
     }
     static Object jsonValue(Object value){return value==null?JSONObject.NULL:value;}
     static String optionalText(String value){return value.isEmpty()?null:value;}
-    static String readBatteryType(){return read(BAT+"battery_type");}
+    static String readBatteryType(){
+        String type=read(BAT+"battery_type");
+        return type.isEmpty()?read(PS+"battery/model_name"):type;
+    }
     Integer readCycleCount(){
         Integer cycles=integer(read(PS+"battery/cycle_count"));
         if(cycles==null||cycles<0)try{
@@ -334,6 +347,11 @@ final class BatteryService {
         Integer fcc=integer(read(BAT+"battery_fcc")),soh=integer(read(BAT+"battery_soh"));
         if(fcc!=null&&fcc<=0)fcc=null;
         if(soh!=null&&(soh<=0||soh>100))soh=null;
+        if(fcc==null)fcc=DeviceBatteryProfile.capacityMah(read(PS+"battery/charge_full"));
+        if(soh==null&&k80Pro()){
+            soh=integer(read("/sys/class/qcom-battery/soh"));
+            if(soh!=null&&(soh<=0||soh>100))soh=null;
+        }
         Integer cutoff=BatteryDetails.termVoltage(read("/proc/oplus-votable/GAUGE_TERM_VOLTAGE/status")),design=designCapacityMah();
         String type=readBatteryType();byte[] coefficients=new byte[0];
         String tree="/proc/device-tree/soc/oplus,mms_gauge/";
@@ -379,6 +397,10 @@ final class BatteryService {
         double inputMillivolts=num(read(usb+"voltage_now"))/1000;
         if(Core.finite(inputMillivolts)&&inputMillivolts>0)reading.put("usbInputVoltage",inputMillivolts);
         Integer type=integer(batteryLog.get("charge_type"));
+        if(type==null&&k80Pro()){
+            String protocol=read("/sys/class/qcom-battery/usb_real_type");
+            if(protocol.matches("[A-Za-z0-9 _+.-]{1,40}")&&!protocol.equalsIgnoreCase("Unknown"))reading.put("chargingProtocol",protocol);
+        }
         if(type==null)return;
         String protocol=chargingProtocolName(type);
         if(protocol==null)return;
