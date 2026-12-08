@@ -12,9 +12,10 @@ final class McaCharging {
     static final String CLIENT="acol_k80";
     static boolean available(){return BatteryService.k80Pro()&&Files.exists(Paths.get(ROOT,"charge_enable"));}
     static String read(String path){try{return new String(Files.readAllBytes(Paths.get(path)),StandardCharsets.UTF_8).trim();}catch(IOException e){return "";}}
-    static JSONObject effective(String text)throws Exception {
+    static JSONObject effective(String text)throws Exception {return effective(text,"buck");}
+    static JSONObject effective(String text,String channel)throws Exception {
         for(String line:text.split("\\r?\\n")){
-            java.util.regex.Matcher m=java.util.regex.Pattern.compile("^buck eff_client:([^\\s]+) (-?[0-9]+)$").matcher(line.trim());
+            java.util.regex.Matcher m=java.util.regex.Pattern.compile("^"+java.util.regex.Pattern.quote(channel)+" eff_client:([^\\s]+) (-?[0-9]+)$").matcher(line.trim());
             if(m.matches())return new JSONObject().put("client",m.group(1)).put("value",Integer.parseInt(m.group(2)));
         }
         return new JSONObject().put("value",JSONObject.NULL).put("client","");
@@ -22,6 +23,8 @@ final class McaCharging {
     static synchronized JSONObject snapshot()throws Exception {
         String protocol=read("/sys/class/qcom-battery/usb_real_type");
         return new JSONObject().put("protocol",protocol).put("canControl",available()&&protocol.equals("SDP"))
+            .put("canPause",available()&&(protocol.equals("SDP")||protocol.equals("PD_PPS")))
+            .put("quickEnabled",effective(read(ROOT+"charge_enable"),"quick"))
             .put("battery",effective(read(ROOT+"ichg_limit"))).put("input",effective(read(ROOT+"iin_limit")))
             .put("enabled",effective(read(ROOT+"charge_enable")))
             .put("qmax",read("/sys/class/xm_power/fg_master/qmax"))
@@ -35,15 +38,17 @@ final class McaCharging {
         if((key.equals("battery")||key.equals("input"))&&(v==0||v>=300&&v<=(key.equals("battery")?5000:3000)))return;
         throw new IOException("限流值无效：电池 300–5000 mA，输入 300–3000 mA；0 为撤销限制。");
     }
-    private static void write(String node,int value)throws IOException {
+    private static void write(String node,int value)throws IOException {write(node,"buck",value);}
+    private static void write(String node,String channel,int value)throws IOException {
         // Sysfs requires one complete write; do not use atomic file replacement here.
         try(FileOutputStream out=new FileOutputStream(ROOT+node)){
-            out.write((CLIENT+" buck "+value+"\n").getBytes(StandardCharsets.UTF_8));
+            out.write((CLIENT+" "+channel+" "+value+"\n").getBytes(StandardCharsets.UTF_8));
         }
     }
     static synchronized void reset()throws IOException {
         if(!available())return;
         IOException failure=null;
+        try{write("charge_enable","quick",1);}catch(IOException e){failure=e;}
         for(String node:new String[]{"charge_enable","ichg_limit","iin_limit"})try{write(node,node.equals("charge_enable")?1:0);}catch(IOException e){failure=e;}
         if(failure!=null)throw failure;
     }
@@ -52,6 +57,23 @@ final class McaCharging {
         if(!available())throw new IOException("当前设备未发现已适配的小米 MCA 接口。");
         int v=Integer.parseInt(value);
         if(key.equals("reset")){reset();return snapshot();}
+        if(key.equals("pause")){
+            String protocol=read("/sys/class/qcom-battery/usb_real_type");
+            if(v!=0&&!protocol.equals("SDP")&&!protocol.equals("PD_PPS"))throw new IOException("当前协议尚未验证暂停功能。");
+            try{
+                write("charge_enable","quick",1-v);
+                write("charge_enable","buck",1-v);
+                String feedback=read(ROOT+"charge_enable");
+                for(String channel:new String[]{"buck","quick"}){
+                    JSONObject result=effective(feedback,channel);
+                    if(result.isNull("value")||v==1&&result.getInt("value")!=0)throw new IOException("无法确认充电通道状态："+channel);
+                }
+            }catch(Exception error){
+                for(String channel:new String[]{"quick","buck"})try{write("charge_enable",channel,1);}catch(Exception rollback){error.addSuppressed(rollback);}
+                throw error;
+            }
+            return snapshot();
+        }
         if(v!=0&&!read("/sys/class/qcom-battery/usb_real_type").equals("SDP"))throw new IOException("目前仅验证了普通 USB（SDP）充电；仍可撤销限制。");
         String node=key.equals("battery")?"ichg_limit":key.equals("input")?"iin_limit":"charge_enable";
         int target=key.equals("pause")?1-v:v;

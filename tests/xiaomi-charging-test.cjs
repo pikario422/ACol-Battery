@@ -26,6 +26,10 @@ class Element{
   card.render({canControl:true,battery:{value:300,client:'acol_k80'}},false,'');
   assert.equal(buttons[0].disabled,false);
   buttons[0].onclick();assert.deepEqual(writes.pop(),['battery',300]);
+  card.render({protocol:'PD_PPS',canControl:false,canPause:true,battery:{value:3000}},false,'');
+  assert.ok(buttons[0].disabled);assert.equal(buttons[8].disabled,false);
+  buttons[8].onclick();assert.deepEqual(writes.pop(),['pause',1]);
+  assert.ok(all(container).some(e=>e.textContent==='PPS 下不适用'));
   card.render({canControl:true},true,'');assert.ok(buttons.every(b=>b.disabled));
   card.render({canControl:true},false,'read failed');assert.ok(buttons.every(b=>b.disabled));
   console.log('Xiaomi charging: input validation, protocol gating, restore, busy and read-error states passed');
