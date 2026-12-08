@@ -49,3 +49,7 @@ node --experimental-vm-modules tests/record-energy-test.cjs
 ```
 
 不依赖 Android 的 Java 规则测试可在 JDK 上执行。涉及 Android、JSON、SQLite、Binder 或文件权限的 Java 测试，需要对应运行环境或真实实现的适配层；SDK 的 `android.jar` 仅供编译，不能直接代替运行实现。
+
+## 小米 MCA
+
+`node tests/xiaomi-charging-test.cjs` 检查控制入口和协议门控。`McaRatioTest` 与 `McaRatio.java` 可用纯 JDK 编译运行，检查共享标量的原值恢复、跨进程日志、跨开机失效及外部写入保护。硬件行为需真机验证，不以模拟测试替代。

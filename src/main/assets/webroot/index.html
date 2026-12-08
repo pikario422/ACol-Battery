@@ -448,17 +448,18 @@
       <section class="card battery-info-card">
         <div><small>循环计数（cycle_count）</small><strong data-info="cycles">—</strong></div>
         <div><small data-info-label="rm">当前剩余电量（battery_rm）</small><strong data-info="rm">—</strong></div>
-        <div><small>电池最大化学容量（batt_qmax）</small><strong data-info="qmax">—</strong></div>
+        <div><small>最大化学容量估算（Qmax；比例非健康度）</small><strong data-info="qmax">—</strong></div>
         <div><small>电池设计容量</small><strong data-info="designCapacity">—</strong></div>
       </section>
       <section class="card battery-info-card battery-estimates">
         <div><small>满充容量（battery_fcc）</small><strong data-info="fcc">—</strong></div>
         <div><small>原始满充容量（计算值）</small><strong data-info="rawFcc">—</strong></div>
-        <div><small>电池健康（battery_soh）</small><strong data-info="soh">—</strong></div>
+        <div><small>系统报告健康度（SOH）</small><strong data-info="soh">—</strong></div>
         <div><small>原始电池健康（计算值）</small><strong data-info="rawSoh">—</strong></div>
         <div><small>电量计截止电压（GAUGE_TERM_VOLTAGE）</small><strong data-info="cutoffMv">—</strong></div>
         <div><small>浮充电压（FV_MIN）</small><strong data-info="floatVoltageMv">—</strong></div>
         <div class="battery-info-note">
+          <span>Qmax 与设计容量的比例不等于可用健康度。100% 以系统满充容量为基准，不能仅凭两者差值判断锁容。</span>
           <span class="battery-info-note-reference">某些数值可能会与实际有偏差，可参考充电记录电流积分</span>
           <span>修改截止电压后可能会不准确，需完成完整循环校准</span><button id="batteryEstimateInfo" class="battery-estimate-info" type="button" aria-label="查看原始值计算说明" aria-haspopup="dialog">i</button>
         </div>
@@ -499,8 +500,8 @@
   <div id="batterySnapshotScroll" class="page-scroll"><section class="card battery-info-card battery-history-snapshot">
     <div class="battery-snapshot-meta"><strong id="batterySnapshotDate">—</strong><small id="batterySnapshotCycles">—</small></div>
     <div id="batterySnapshotTailRm" hidden><small>尾充剩余电量（RM）</small><strong data-history-field="tailRm">—</strong></div>
-    <div><small>电池最大化学容量（batt_qmax）</small><strong data-history-field="qmax">—</strong></div>
-    <div><small>满充容量（battery_fcc）</small><strong data-history-field="fcc">—</strong></div><div><small>原始满充容量（计算值）</small><strong data-history-field="rawFcc">—</strong></div><div><small>电池健康（battery_soh）</small><strong data-history-field="soh">—</strong></div><div><small>原始电池健康（计算值）</small><strong data-history-field="rawSoh">—</strong></div>
+    <div><small>最大化学容量估算（Qmax；比例非健康度）</small><strong data-history-field="qmax">—</strong></div>
+    <div><small>满充容量（battery_fcc）</small><strong data-history-field="fcc">—</strong></div><div><small>原始满充容量（计算值）</small><strong data-history-field="rawFcc">—</strong></div><div><small>系统报告健康度（SOH）</small><strong data-history-field="soh">—</strong></div><div><small>原始电池健康（计算值）</small><strong data-history-field="rawSoh">—</strong></div>
     <div><small>电量计截止电压（GAUGE_TERM_VOLTAGE）</small><strong data-history-field="cutoffMv">—</strong></div>
     <div><small>浮充电压（FV_MIN）</small><strong data-history-field="floatVoltageMv">—</strong></div>
   </section><p id="batterySnapshotStatus" class="small" role="status"></p></div>

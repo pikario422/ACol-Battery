@@ -69,7 +69,7 @@ export function validateApiArgs(action,args){
   }
   if(action==='set_xiaomi_charge'){
     const [key,value]=args,v=Number(value);
-    const valid=(key==='reset'&&v===0)||(key==='pause'&&v<=1)||(['battery','input'].includes(key)&&(v===0||v>=300&&v<=(key==='battery'?5000:3000)));
+    const valid=(key==='reset'&&v===0)||(['pause','suspend','fast_disable'].includes(key)&&v<=1)||(key==='ratio'&&(v===0||v>=10&&v<=99))||(['battery','input'].includes(key)&&(v===0||v>=300&&v<=(key==='battery'?5000:3000)));
     if(args.length!==2||!/^\d{1,4}$/.test(String(value))||!valid)throw Error('充电参数无效');
     return;
   }
